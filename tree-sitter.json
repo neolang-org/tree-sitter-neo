@@ -1,0 +1,41 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "cinnabar",
+      "camelcase": "Cinnabar",
+      "title": "Cinnabar",
+      "scope": "source.cinnabar",
+      "file-types": [
+        "cb"
+      ],
+      "injection-regex": "^cinnabar$",
+      "class-name": "TreeSitterCinnabar"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree sitter grammar for the Cinnabar programming language.",
+    "authors": [
+      {
+        "name": "Skyler Burwell",
+        "url": ""
+      }
+    ],
+    "links": {
+      "repository": "https://codeberg.org/cinnabar-lang/cinnabar",
+      "funding": ""
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}
