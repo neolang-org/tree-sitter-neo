@@ -25,10 +25,10 @@ type NodeInfo =
  *
  * @example
  * import Parser from "tree-sitter";
- * import Cinnabar from "tree-sitter-cinnabar";
+ * import Neo from "tree-sitter-neo";
  *
  * const parser = new Parser();
- * parser.setLanguage(Cinnabar);
+ * parser.setLanguage(Neo);
  */
 declare const binding: {
   /**

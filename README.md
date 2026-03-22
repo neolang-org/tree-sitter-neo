@@ -1,3 +1,3 @@
-# tree-sitter-cinnabar
+# tree-sitter-neo
 
-Tree sitter grammar for the cinnabar programming language.
+Tree sitter grammar for the Neo programming language.

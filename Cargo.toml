@@ -1,13 +1,13 @@
 [package]
-name = "tree-sitter-cinnabar"
-description = "Tree sitter grammar for the Cinnabar programming language."
+name = "tree-sitter-neo"
+description = "Tree sitter grammar for the Neo programming language."
 version = "0.1.0"
 authors = ["Skyler Burwell"]
 license = "MIT"
 readme = "README.md"
-keywords = ["incremental", "parsing", "tree-sitter", "cinnabar"]
+keywords = ["incremental", "parsing", "tree-sitter", "neo"]
 categories = ["parser-implementations", "parsing", "text-editors"]
-repository = "https://codeberg.org/cinnabar-lang/cinnabar"
+repository = "https://codeberg.org/neolang/neo"
 edition = "2021"
 autoexamples = false
 

@@ -1,4 +1,4 @@
-"""Tree sitter grammar for the Cinnabar programming language."""
+"""Tree sitter grammar for the Neo programming language."""
 
 from importlib.resources import files as _files
 

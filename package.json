@@ -1,5 +1,5 @@
 {
-  "name": "tree-sitter-cinnabar",
+  "name": "tree-sitter-neo",
   "module": "index.ts",
   "main": "bindings/node",
   "private": true,

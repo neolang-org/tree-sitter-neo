@@ -1,15 +1,15 @@
-package tree_sitter_cinnabar_test
+package tree_sitter_neo_test
 
 import (
 	"testing"
 
 	tree_sitter "github.com/tree-sitter/go-tree-sitter"
-	tree_sitter_cinnabar "codeberg.org/cinnabar-lang/cinnabar/bindings/go"
+	tree_sitter_neo "codeberg.org/neolang/neo/bindings/go"
 )
 
 func TestCanLoadGrammar(t *testing.T) {
-	language := tree_sitter.NewLanguage(tree_sitter_cinnabar.Language())
+	language := tree_sitter.NewLanguage(tree_sitter_neo.Language())
 	if language == nil {
-		t.Errorf("Error loading Cinnabar grammar")
+		t.Errorf("Error loading Neo grammar")
 	}
 }

@@ -1,4 +1,4 @@
-module codeberg.org/cinnabar-lang/cinnabar
+module codeberg.org/neolang/neo
 
 go 1.22
 

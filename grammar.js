@@ -41,7 +41,7 @@ const PREC = {
 };
 
 module.exports = grammar({
-  name: 'cinnabar',
+  name: 'neo',
 
   extras: $ => [
     /\s/,
@@ -1515,7 +1515,7 @@ module.exports = grammar({
 
     line_comment: $ => token(seq('//', /.*/)),
 
-    // Cinnabar uses /- ... -/ for block comments
+    // Neo uses /- ... -/ for block comments
     block_comment: $ => token(seq(
       '/-',
       repeat(choice(

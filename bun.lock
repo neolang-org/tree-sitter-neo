@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "tree-sitter-cinnabar",
+      "name": "tree-sitter-neo",
       "devDependencies": {
         "@types/bun": "latest",
         "tree-sitter-cli": "^0.26.6",
