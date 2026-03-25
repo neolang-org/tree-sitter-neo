@@ -32,6 +32,10 @@
         "named": true
       },
       {
+        "type": "builtin_call_expression",
+        "named": true
+      },
+      {
         "type": "call_expression",
         "named": true
       },
@@ -40,7 +44,19 @@
         "named": true
       },
       {
+        "type": "compile_time_asm",
+        "named": true
+      },
+      {
+        "type": "compile_time_code",
+        "named": true
+      },
+      {
         "type": "compile_time_run",
+        "named": true
+      },
+      {
+        "type": "compile_time_specialize",
         "named": true
       },
       {
@@ -177,6 +193,10 @@
       },
       {
         "type": "unreachable_expression",
+        "named": true
+      },
+      {
+        "type": "unused_expression",
         "named": true
       },
       {
@@ -430,6 +450,10 @@
           "named": true
         },
         {
+          "type": "self_type",
+          "named": true
+        },
+        {
           "type": "sentinel_pointer_type",
           "named": true
         },
@@ -621,6 +645,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -751,6 +779,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -1015,6 +1047,10 @@
             "named": false
           },
           {
+            "type": "##",
+            "named": false
+          },
+          {
             "type": "%",
             "named": false
           },
@@ -1199,6 +1235,132 @@
     }
   },
   {
+    "type": "builtin_call_expression",
+    "named": true,
+    "fields": {
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "builtin_function",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "anonymous_struct_type",
+          "named": true
+        },
+        {
+          "type": "argument",
+          "named": true
+        },
+        {
+          "type": "array_type",
+          "named": true
+        },
+        {
+          "type": "dynamic_array_type",
+          "named": true
+        },
+        {
+          "type": "function_type",
+          "named": true
+        },
+        {
+          "type": "generic_parameter_type",
+          "named": true
+        },
+        {
+          "type": "generic_type",
+          "named": true
+        },
+        {
+          "type": "inferred_array_type",
+          "named": true
+        },
+        {
+          "type": "map_type",
+          "named": true
+        },
+        {
+          "type": "multi_pointer_type",
+          "named": true
+        },
+        {
+          "type": "optional_type",
+          "named": true
+        },
+        {
+          "type": "ordered_map_type",
+          "named": true
+        },
+        {
+          "type": "parenthesized_type",
+          "named": true
+        },
+        {
+          "type": "pointer_type",
+          "named": true
+        },
+        {
+          "type": "primitive_type",
+          "named": true
+        },
+        {
+          "type": "qualified_type",
+          "named": true
+        },
+        {
+          "type": "result_type",
+          "named": true
+        },
+        {
+          "type": "self_type",
+          "named": true
+        },
+        {
+          "type": "sentinel_pointer_type",
+          "named": true
+        },
+        {
+          "type": "simd_type",
+          "named": true
+        },
+        {
+          "type": "slice_type",
+          "named": true
+        },
+        {
+          "type": "soa_type",
+          "named": true
+        },
+        {
+          "type": "tuple_type",
+          "named": true
+        },
+        {
+          "type": "type_identifier",
+          "named": true
+        },
+        {
+          "type": "typeof_type",
+          "named": true
+        },
+        {
+          "type": "union_type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "builtin_constraint",
     "named": true,
     "fields": {}
@@ -1302,6 +1464,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -1367,6 +1533,22 @@
     }
   },
   {
+    "type": "compile_time_asm",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "compile_time_assertion",
     "named": true,
     "fields": {
@@ -1393,6 +1575,25 @@
     }
   },
   {
+    "type": "compile_time_code",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "_expression",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "compile_time_directive",
     "named": true,
     "fields": {},
@@ -1401,7 +1602,19 @@
       "required": true,
       "types": [
         {
+          "type": "compile_time_asm",
+          "named": true
+        },
+        {
           "type": "compile_time_assertion",
+          "named": true
+        },
+        {
+          "type": "compile_time_code",
+          "named": true
+        },
+        {
+          "type": "compile_time_for",
           "named": true
         },
         {
@@ -1410,6 +1623,10 @@
         },
         {
           "type": "compile_time_message",
+          "named": true
+        },
+        {
+          "type": "compile_time_specialize",
           "named": true
         },
         {
@@ -1429,6 +1646,32 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "compile_time_for",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "iterable": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1476,6 +1719,21 @@
         },
         {
           "type": "block",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "compile_time_specialize",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "_expression",
           "named": true
         }
       ]
@@ -1880,6 +2138,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -2118,6 +2380,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -2249,6 +2515,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -2456,6 +2726,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -2561,6 +2835,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -2765,6 +3043,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -3090,6 +3372,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -3400,6 +3686,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -3570,6 +3860,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -3669,6 +3963,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -3772,6 +4070,10 @@
         },
         {
           "type": "result_type",
+          "named": true
+        },
+        {
+          "type": "self_type",
           "named": true
         },
         {
@@ -3908,6 +4210,10 @@
           "named": true
         },
         {
+          "type": "self_type",
+          "named": true
+        },
+        {
           "type": "sentinel_pointer_type",
           "named": true
         },
@@ -4016,6 +4322,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -4128,6 +4438,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -4560,6 +4874,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -4707,6 +5025,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -4933,6 +5255,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -5032,6 +5358,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -5153,6 +5483,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -5252,6 +5586,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -5360,6 +5698,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -5657,6 +5999,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -5765,6 +6111,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -5864,6 +6214,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -5992,6 +6346,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -6130,6 +6488,10 @@
         },
         {
           "type": "result_type",
+          "named": true
+        },
+        {
+          "type": "self_type",
           "named": true
         },
         {
@@ -6289,6 +6651,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -6538,6 +6904,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -6637,6 +7007,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -6761,6 +7135,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -6958,6 +7336,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -7073,6 +7455,10 @@
         },
         {
           "type": "result_type",
+          "named": true
+        },
+        {
+          "type": "self_type",
           "named": true
         },
         {
@@ -7219,6 +7605,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -7324,6 +7714,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -7596,6 +7990,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -7932,6 +8330,10 @@
           "named": true
         },
         {
+          "type": "self_type",
+          "named": true
+        },
+        {
           "type": "sentinel_pointer_type",
           "named": true
         },
@@ -8040,6 +8442,10 @@
         },
         {
           "type": "result_type",
+          "named": true
+        },
+        {
+          "type": "self_type",
           "named": true
         },
         {
@@ -8157,6 +8563,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -8278,6 +8688,10 @@
           "named": true
         },
         {
+          "type": "self_type",
+          "named": true
+        },
+        {
           "type": "sentinel_pointer_type",
           "named": true
         },
@@ -8382,6 +8796,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -8539,6 +8957,10 @@
           "named": true
         },
         {
+          "type": "self_type",
+          "named": true
+        },
+        {
           "type": "sentinel_pointer_type",
           "named": true
         },
@@ -8643,6 +9065,10 @@
         },
         {
           "type": "result_type",
+          "named": true
+        },
+        {
+          "type": "self_type",
           "named": true
         },
         {
@@ -8754,6 +9180,10 @@
         },
         {
           "type": "result_type",
+          "named": true
+        },
+        {
+          "type": "self_type",
           "named": true
         },
         {
@@ -8963,6 +9393,10 @@
             "named": true
           },
           {
+            "type": "self_type",
+            "named": true
+          },
+          {
             "type": "sentinel_pointer_type",
             "named": true
           },
@@ -9062,6 +9496,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -9284,6 +9722,10 @@
           },
           {
             "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "self_type",
             "named": true
           },
           {
@@ -9542,11 +9984,23 @@
     "named": false
   },
   {
+    "type": "##",
+    "named": false
+  },
+  {
     "type": "#[",
     "named": false
   },
   {
+    "type": "#asm",
+    "named": false
+  },
+  {
     "type": "#assert",
+    "named": false
+  },
+  {
+    "type": "#bake_constants",
     "named": false
   },
   {
@@ -9555,6 +10009,10 @@
   },
   {
     "type": "#c_varargs",
+    "named": false
+  },
+  {
+    "type": "#code",
     "named": false
   },
   {
@@ -9575,6 +10033,10 @@
   },
   {
     "type": "#error",
+    "named": false
+  },
+  {
+    "type": "#for",
     "named": false
   },
   {
@@ -9635,6 +10097,10 @@
   },
   {
     "type": "#soa",
+    "named": false
+  },
+  {
+    "type": "#specialize",
     "named": false
   },
   {
@@ -10019,6 +10485,10 @@
     "named": false
   },
   {
+    "type": "builtin_function",
+    "named": true
+  },
+  {
     "type": "byte",
     "named": false
   },
@@ -10228,6 +10698,10 @@
     "named": false
   },
   {
+    "type": "self_type",
+    "named": true
+  },
+  {
     "type": "simd",
     "named": false
   },
@@ -10350,6 +10824,10 @@
   {
     "type": "until",
     "named": false
+  },
+  {
+    "type": "unused_expression",
+    "named": true
   },
   {
     "type": "using",
