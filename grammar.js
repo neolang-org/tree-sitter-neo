@@ -89,6 +89,7 @@ module.exports = grammar({
     [$.struct_field_pattern, $.struct_init_field],
     [$.for_c_shorthand_statement],
     [$._expression, $.struct_init_expression],
+    [$._expression, $.compile_time_directive],
   ],
 
   rules: {
@@ -435,6 +436,7 @@ module.exports = grammar({
       $.anonymous_struct_type,
       $.typeof_type,
       $.parenthesized_type,
+      $.self_type,
     ),
 
     _type_identifier: $ => alias($.identifier, $.type_identifier),
@@ -449,6 +451,8 @@ module.exports = grammar({
       'intptr', 'uintptr', 'rawptr',
       'typeid', 'void', 'unknown', 'error',
     ),
+
+    self_type: $ => 'Self',
 
     qualified_type: $ => seq(
       field('namespace', $.identifier),
@@ -978,10 +982,15 @@ module.exports = grammar({
       $.typeid_expression,
       $.typeinfo_expression,
       $.type_assert_expression,
+      $.builtin_call_expression,
       $.macro_value,
       $.compile_time_run,
+      $.compile_time_code,
+      $.compile_time_asm,
+      $.compile_time_specialize,
       $.undefined_expression,
       $.unreachable_expression,
+      $.unused_expression,
     ),
 
     // --- Literals ---
@@ -1133,6 +1142,7 @@ module.exports = grammar({
         ['-', PREC.ADDITIVE],
         ['@+', PREC.ADDITIVE],
         ['@-', PREC.ADDITIVE],
+        ['##', PREC.ADDITIVE],
         ['%+', PREC.ADDITIVE],
         ['%-', PREC.ADDITIVE],
         ['*', PREC.MULTIPLICATIVE],
@@ -1378,6 +1388,34 @@ module.exports = grammar({
     typeinfo_expression: $ => seq('typeinfo_of', '(', $._type, ')'),
     type_assert_expression: $ => seq('type_assert', '(', $._expression, ',', $._type, ')'),
 
+    // --- Builtin Calls ---
+
+    builtin_call_expression: $ => prec(PREC.POSTFIX, seq(
+      field('function', alias(choice(
+        // Memory operations
+        'panic', 'new', 'delete', 'make', 'free',
+        'append', 'prepend',
+        'make_safe', 'new_safe', 'new_undefined', 'new_array',
+        // Type introspection
+        'name_of', 'type_info', 'inner_type',
+        'fields_of', 'field_count', 'has_field', 'field_type',
+        'enum_values', 'enum_names', 'enum_count',
+        'is_pointer', 'is_array', 'is_slice', 'is_dynamic_array',
+        'is_struct', 'is_enum', 'is_union', 'is_optional', 'is_result',
+        'is_function', 'is_numeric', 'is_integer', 'is_float',
+        'is_signed', 'is_unsigned', 'is_soa', 'is_const',
+        'soa_fields', 'soa_stride', 'aos_to_soa', 'soa_to_aos',
+      ), $.builtin_function)),
+      '(',
+      commaSep(choice($.argument, $._type)),
+      optional(','),
+      ')',
+    )),
+
+    // --- Unused ---
+
+    unused_expression: $ => 'unused',
+
     // --- Macro Value ---
 
     macro_value: $ => seq('#', token.immediate(/[A-Za-z_][A-Za-z0-9_]*/)),
@@ -1434,6 +1472,10 @@ module.exports = grammar({
       $.macro_unset,
       $.compile_time_assertion,
       $.compile_time_message,
+      $.compile_time_for,
+      $.compile_time_code,
+      $.compile_time_asm,
+      $.compile_time_specialize,
     ),
 
     conditional_compilation: $ => prec.right(seq(
@@ -1506,6 +1548,25 @@ module.exports = grammar({
       choice('#error', '#warn', '#info', '#todo'),
       '(',
       field('message', $.string_literal),
+      ')',
+    ),
+
+    compile_time_for: $ => seq(
+      '#for',
+      '(',
+      field('iterable', $._expression),
+      ')',
+      field('body', $.block),
+    ),
+
+    compile_time_code: $ => prec.right(seq('#code', choice($._expression, $.block))),
+
+    compile_time_asm: $ => seq('#asm', field('body', $.block)),
+
+    compile_time_specialize: $ => seq(
+      choice('#specialize', '#bake_constants'),
+      '(',
+      commaSep1($._expression),
       ')',
     ),
 
